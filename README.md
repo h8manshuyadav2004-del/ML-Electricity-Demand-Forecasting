@@ -1,10 +1,10 @@
 # Electricity Demand Forecasting (XGBoost)
 
-[![Live Demo](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://YOUR-APP-NAME.streamlit.app)
+[![Live Demo](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://ml-electricity-demand-forecasting.onrender.com/)
 
 ## Live Demo
 
-- **Interactive Web App:** [Launch on Streamlit Community Cloud](https://YOUR-APP-NAME.streamlit.app) *(replace `YOUR-APP-NAME` after deploying `app.py`)*
+- **Interactive Web App:** [Launch Live App on Render](https://ml-electricity-demand-forecasting.onrender.com/) *(free tier may take ~30–60s to wake up on first visit)*
 - **Run locally:** `pip install -r requirements.txt && python prep.py && streamlit run app.py`
 
 Hourly electricity demand forecasting pipeline built with Python and `XGBRegressor`. Given calendar indicators, Indian public holiday flags, weather measurements (`Temperature`, `Humidity`), and causal historical demand features, the model predicts electricity demand (in MW) one hour ahead.
