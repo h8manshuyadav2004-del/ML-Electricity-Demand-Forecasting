@@ -1,0 +1,9 @@
+streamlit==1.39.0
+pandas==2.2.2
+numpy==1.26.4
+plotly==7.2.0
+xgboost==3.4.1
+scikit-learn==1.5.2
+holidays==0.111
+pyarrow==17.0.0
+joblib==1.4.2

@@ -1,0 +1,209 @@
+{
+  "features": [
+    "hour",
+    "dayofweek",
+    "month",
+    "year",
+    "dayofyear",
+    "Temperature",
+    "Humidity",
+    "weekofyear",
+    "quarter",
+    "is_weekend",
+    "is_holiday",
+    "Demand_lag_24hr",
+    "demand_lag_168hr",
+    "demand_rolling_mean_24hr",
+    "demand_rolling_std_24hr"
+  ],
+  "splits": {
+    "train": {
+      "start": "2020-01-08 00:00:00",
+      "end": "2022-12-31 23:00:00",
+      "rows": 26130
+    },
+    "validation": {
+      "start": "2023-01-01 00:00:00",
+      "end": "2023-12-31 23:00:00",
+      "rows": 8760
+    },
+    "test": {
+      "start": "2024-01-01 00:00:00",
+      "end": "2024-12-31 23:00:00",
+      "rows": 8783
+    }
+  },
+  "model_params": {
+    "n_estimators": 1500,
+    "early_stopping_rounds": 50,
+    "learning_rate": 0.01,
+    "max_depth": 6,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "random_state": 42,
+    "objective": "reg:squarederror",
+    "best_iteration": 1499
+  },
+  "test_metrics": {
+    "xgboost": {
+      "rmse": 169.91797470808177,
+      "mae": 120.24025429565549,
+      "r2": 0.9855352105782641,
+      "mape": 2.5133773158890413
+    },
+    "baseline_lag24": {
+      "rmse": 399.2754485756565,
+      "mae": 299.1736343506775,
+      "r2": 0.9201309199481074,
+      "mape": 6.182958887618057
+    },
+    "improvement_pct": {
+      "rmse_reduction_pct": 57.44342024679112,
+      "mae_reduction_pct": 59.80920760058842
+    }
+  },
+  "cv_metrics": {
+    "n_splits": 5,
+    "folds": [
+      {
+        "fold": 1,
+        "rmse": 233.75,
+        "mae": 177.66
+      },
+      {
+        "fold": 2,
+        "rmse": 147.77,
+        "mae": 114.33
+      },
+      {
+        "fold": 3,
+        "rmse": 148.81,
+        "mae": 110.86
+      },
+      {
+        "fold": 4,
+        "rmse": 151.3,
+        "mae": 111.13
+      },
+      {
+        "fold": 5,
+        "rmse": 135.72,
+        "mae": 107.05
+      }
+    ],
+    "mean_rmse": 163.46999999999997,
+    "std_rmse": 35.54955808445444,
+    "mean_mae": 124.20599999999999,
+    "std_mae": 26.826447099830418
+  },
+  "feature_importances": [
+    {
+      "feature": "demand_lag_168hr",
+      "importance": 0.6769402027130127
+    },
+    {
+      "feature": "Demand_lag_24hr",
+      "importance": 0.1869673877954483
+    },
+    {
+      "feature": "Temperature",
+      "importance": 0.038142476230859756
+    },
+    {
+      "feature": "is_weekend",
+      "importance": 0.02245553955435753
+    },
+    {
+      "feature": "hour",
+      "importance": 0.020937470719218254
+    },
+    {
+      "feature": "dayofweek",
+      "importance": 0.018740011379122734
+    },
+    {
+      "feature": "demand_rolling_mean_24hr",
+      "importance": 0.011093253269791603
+    },
+    {
+      "feature": "month",
+      "importance": 0.007243531756103039
+    },
+    {
+      "feature": "weekofyear",
+      "importance": 0.0042739128693938255
+    },
+    {
+      "feature": "dayofyear",
+      "importance": 0.003886609571054578
+    },
+    {
+      "feature": "quarter",
+      "importance": 0.0029565265867859125
+    },
+    {
+      "feature": "Humidity",
+      "importance": 0.0020937123335897923
+    },
+    {
+      "feature": "year",
+      "importance": 0.001760209328494966
+    },
+    {
+      "feature": "demand_rolling_std_24hr",
+      "importance": 0.001632584142498672
+    },
+    {
+      "feature": "is_holiday",
+      "importance": 0.0008766408427618444
+    }
+  ],
+  "dataset_stats": {
+    "raw_rows": 43848,
+    "raw_cols": 9,
+    "missing_counts_raw": {
+      "Timestamp": 0,
+      "hour": 11,
+      "dayofweek": 9,
+      "month": 8,
+      "year": 5,
+      "dayofyear": 5,
+      "Temperature": 7,
+      "Humidity": 10,
+      "Demand": 7
+    },
+    "temperature_min": 3.0,
+    "temperature_max": 50.0,
+    "temperature_mean": 25.067787844323234,
+    "humidity_min": 20.0,
+    "humidity_max": 95.0,
+    "humidity_mean": 59.90300653091017,
+    "demand_min": 1611.95402,
+    "demand_max": 11910.7051,
+    "demand_mean": 5000.79097574695,
+    "demand_std": 1412.527408521769,
+    "cleaned_rows": 43673,
+    "cleaned_cols": 16,
+    "holiday_hours_cleaned": 2136,
+    "holidays_2024": {
+      "2024-01-26": "Republic Day",
+      "2024-03-25": "Holi",
+      "2024-03-29": "Good Friday",
+      "2024-04-11": "Id-ul-Fitr",
+      "2024-04-14": "Dr. B. R. Ambedkar's Jayanti",
+      "2024-04-17": "Ram Navami",
+      "2024-04-21": "Mahavir Jayanti",
+      "2024-05-23": "Buddha Purnima",
+      "2024-06-17": "Id-ul-Zuha (Bakrid)",
+      "2024-07-17": "Muharram",
+      "2024-08-15": "Independence Day",
+      "2024-08-26": "Janmashtami (Vaishnava)",
+      "2024-09-16": "Milad-un-Nabi",
+      "2024-10-02": "Mahatma Gandhi's Jayanti",
+      "2024-10-12": "Dussehra",
+      "2024-10-31": "Diwali (Deepavali)",
+      "2024-11-15": "Guru Nanak's Jayanti",
+      "2024-12-25": "Christmas"
+    }
+  }
+}
